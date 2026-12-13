@@ -1,6 +1,6 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Between Islands</title><meta name="description" content="Leave a little light for someone far away.">  <script type="module" crossorigin src="./game-CBhn3KWE.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-xvaRyLUN.css">
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Between Islands</title><meta name="description" content="Leave a little light for someone far away.">  <script type="module" crossorigin src="./game-DDVK3FdJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./index-CHyciGoR.css">
 </head>
 <body>
 <header><div class="wordmark">Between Islands</div><div id="location">Your island</div><div class="simulation">Local A/B simulation · <span id="mode-label">48-hour light</span></div></header>
@@ -11,7 +11,7 @@
   <div>
     <span class="eyebrow">Between Islands</span>
     <h1>Leave a little light.</h1>
-    <p>Place a lantern at your friend’s home for 3 glows.<br>Switch roles and tend it at home for 1 glow.<br>Both of you must tend once and keep enough lights on together.</p>
+    <p>Fill every spot at your friend’s home. Each lantern costs 3 glows.<br>Switch roles and do the same for the other home.<br>Keep every lantern lit. Each of you must tend one at home for 1 glow.</p>
     <button id="start-normal" disabled>Loading your island…</button>
     <small id="challenge-error" role="alert" hidden>Could not open this island save. Check local storage.</small>
     <label class="clock-option"><input id="short-clock" type="checkbox"> Short demo</label>
@@ -39,9 +39,9 @@
   <details id="stage-menu">
     <summary>Journal</summary>
     <p>Gather all walks the whole route. Tap a single spark to collect just that one. Follow the gold button. The bridge opens automatically when both goals are met.</p>
-    <p><b>Place · 3 glows</b><br>Visit your friend. Choose a free spot to add one light to the shared count. Follow the numbered spots along the coast. On Ember Caldera, tap Place again or press E at the circle to confirm.</p>
+    <p><b>Place · 3 glows</b><br>Visit your friend. Tap Place once to walk to the spot and leave a lantern. Fill every circle in any order. A and B each need 2 lights on Doorstep, 3 on Seabreeze Atoll and 4 on Ember Caldera.</p>
     <p><b>Tend · 1 glow</b><br>Switch to the recipient. At home, tend a light you received. This resets its timer without adding a new light. Trade roles and repeat.</p>
-    <p>Each of you tends a lantern on each island. Keep enough lanterns lit at the same time. A dim light still counts until it turns to ash after <span id="light-life"></span>. When a light goes out, its sender can visit again to replace it. Your check marks stay.</p>
+    <p>Both homes must be fully lit at the same time. Each resident must also tend one received lantern. A dim light still counts until it turns to ash after <span id="light-life"></span>. When a light goes out, its sender can visit again to replace it. Your check marks stay.</p>
     <p>Walk with WASD, drag to look, press E nearby or use the buttons to walk and act.</p>
     <p id="stage-growth"></p><small id="frame-rate"></small><p id="lamp-times"></p>
     <button id="stage-motion">Ambient motion</button> <button id="stage-bloom">Soft glow</button>
