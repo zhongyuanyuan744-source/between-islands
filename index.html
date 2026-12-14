@@ -1,69 +1,223 @@
 <!doctype html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Between Islands</title><meta name="description" content="Leave a little light for someone far away.">  <script type="module" crossorigin src="./game-DRVz4k3Y.js"></script>
-  <link rel="stylesheet" crossorigin href="./index-3ablLZC3.css">
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Between Islands</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='16' width='32' height='32' fill='%23283d46'/%3E%3Cpath d='M6 25V15a10 10 0 0 1 20 0v10M4 25h24' stroke='%23ffe3a5' fill='none' stroke-width='1.7'/%3E%3Cpath d='M16 10l1 5 4 1-4 1-1 6-1-6-4-1 4-1z' fill='%23fff1ce'/%3E%3C/svg%3E">
+  <meta name="description" content="Leave a little light for someone far away.">
+  <script type="module" crossorigin src="./assets/index-CInftesM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Br-Iilrh.css">
 </head>
 <body>
-<header><div class="wordmark">Between Islands</div><div id="location">Your island</div><div class="simulation">Local A/B simulation · <span id="mode-label">48-hour light</span></div></header>
-<aside class="resources" aria-label="Your resources"><span class="glow-icon">✧</span> <span id="balance">0</span><span class="resource-name">glows</span><span class="divider"></span><span id="growth">0</span><span class="resource-name">shared growth</span></aside>
-<section id="objective" aria-live="polite"><span id="chapter">A little light to carry</span><p id="goal">Gather three glows along your path.</p><button id="find-glow" hidden>Find a glow</button><small id="glow-status" hidden></small></section>
-<footer><div id="msg" role="status"></div></footer>
-<section id="welcome" class="welcome">
-  <div>
-    <span class="eyebrow">Between Islands</span>
-    <h1>Leave a little light.</h1>
-    <p>Place a lantern in every spot at your friend’s home for 3 glows each.<br>At home, tend every lantern your friend left for 1 glow each.<br>Play both sides. Keep all the lanterns burning together.</p>
-    <button id="start-normal" disabled>Loading your island…</button>
-    <small id="challenge-error" role="alert" hidden>Could not open this island save. Check local storage.</small>
-    <label class="clock-option"><input id="short-clock" type="checkbox"> Short demo</label>
-    <small><span id="clock-note">48 hours per lantern</span> · Local A/B simulation<br>Each clock has its own save on this device.</small>
+<!-- Original line drawings, shared by the title, world markers and journal. -->
+<svg class="ink" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+  <symbol id="i-glow" viewBox="0 0 32 32">
+    <path d="M16 2C15 12 13 14 4 16c9 2 11 4 12 14 1-10 3-12 12-14C19 14 17 12 16 2Z" fill="currentColor" stroke="none"/>
+    <path d="m24 6 2-2M7 26l2-2"/>
+  </symbol>
+  <symbol id="i-arch" viewBox="0 0 32 32">
+    <path d="M3 27h26M6 27V14a10 10 0 0 1 20 0v13M10 26V14a6 6 0 0 1 12 0v12M16 15v6m-3-3h6M4 23l2-2 2 2M24 23l2-2 2 2"/>
+  </symbol>
+  <symbol id="i-book" viewBox="0 0 32 32">
+    <path d="M5 6q7-1 11 3 4-4 11-3v18q-7-1-11 3-4-4-11-3V6Zm11 3v18M20 7v8l2-2 2 2V6M8 12q2.5 0 4 1m-4 3q2.5 0 4 1"/>
+  </symbol>
+  <symbol id="i-trail" viewBox="0 0 32 32">
+    <path d="m3 10 8-4 10 4 8-4v17l-8 4-10-4-8 4zm8-4v6m0 8v3m10-13v3m0 9v5"/>
+    <path d="M7 20q3-8 10-3t8-6" stroke-dasharray="1.1 3"/>
+    <path d="m24 9 1-3 1 3 3 1-3 1-1 3-1-3-3-1z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-settings" viewBox="0 0 32 32">
+    <path d="M4 9h4m6 0h14M4 17h14m6 0h4M4 25h8m6 0h10"/><circle cx="11" cy="9" r="3"/><circle cx="21" cy="17" r="3"/><circle cx="15" cy="25" r="3"/>
+  </symbol>
+  <symbol id="i-switch" viewBox="0 0 32 32">
+    <path d="M6 13a10.6 10.6 0 0 1 18-5l2 3m-6-1 6 1 1-6M26 19a10.6 10.6 0 0 1-18 5l-2-3m6 1-6-1-1 6"/><path d="m16 11 1 4 4 1-4 1-1 4-1-4-4-1 4-1z" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-rest" viewBox="0 0 32 32">
+    <path d="M4 22q12 5 24 0M5 17l-1 9m23-9 1 9M6 22l1.5-10Q8 8 12 8h8q4 0 4.5 4L26 22M7 18q9 2 18 0m-9-9v9"/>
+  </symbol>
+  <symbol id="i-wave" viewBox="0 0 32 32">
+    <path d="M10 19 4 11q-2-3 1-4 1-1 3 2l6 7-6-10q-1-3 1-3 2-1 4 3l5 8-4-8q-1-3 1-3t4 4l4 8-2-6q-1-3 1-3t4 5l2 7q1 5-4 9t-12 0l-8-5q-3-2-1-4t7 1Z"/>
+    <path d="M2 2 1 5m25-3 4 4"/>
+  </symbol>
+  <symbol id="i-chime" viewBox="0 0 32 32">
+    <path d="M5 9q11-14 22 0H5Zm11 0v18M9 9v11M23 9v8M6 21h6m8-3h6M13 26h6"/>
+  </symbol>
+  <symbol id="i-friend" viewBox="0 0 32 32">
+    <path d="M5 20q0 6 11 6t11-6q0-7-11-13Q5 13 5 20Zm6-3v2m10-2v2M16 7q-2-5 4-5 1 4-4 5"/>
+  </symbol>
+  <symbol id="i-lamp" viewBox="0 0 32 32">
+    <path d="M12 9a4 4 0 1 1 8 0m-9 1h10l4 4H7zm-2 4 1 11h12l1-11M8 27h16M16 17v5m-2-2.5h4"/>
+  </symbol>
+  <symbol id="i-time" viewBox="0 0 32 32">
+    <path d="M8 5h16M8 27h16M10 5q0 8 6 11-6 3-6 11M22 5q0 8-6 11 6 3 6 11m-9-18h6m-6 14h6"/>
+  </symbol>
+  <symbol id="i-audio" viewBox="0 0 32 32">
+    <path d="M5 12h5l6-6v20l-6-6H5zM20 12q4 4 0 8m4-12q8 8 0 16"/>
+  </symbol>
+  <symbol id="i-quiet" viewBox="0 0 32 32">
+    <path d="M5 12h5l6-6v20l-6-6H5zM21 13l6 6m0-6-6 6"/>
+  </symbol>
+  <symbol id="i-star" viewBox="0 0 32 32">
+    <path d="M16 3q1 12 13 13-12 1-13 13Q15 17 3 16 15 15 16 3Z"/>
+    <circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-next" viewBox="0 0 32 32"><path d="M3 16h25m-8-6 8 6-8 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 32 32"><path d="m8 8 16 16m0-16L8 24"/></symbol>
+</defs>
+</svg>
+<section id="welcome" class="welcome" aria-label="Between Islands">
+  <div class="title-lockup">
+    <svg class="sigil" viewBox="0 0 228 80" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 52c33 0 47 5 77 5m72 0c30 0 44-5 77-5M22 63q36 3 62 0m60 0q26 3 62 0" opacity=".48"/>
+        <path d="M42 47q41 14 52-13m92 13q-41 14-52-13M80 62q19-1 19-22a15 15 0 0 1 30 0q0 21 19 22" stroke-width="1.4"/>
+        <path d="M89 48q4-5 4-11a21 21 0 0 1 14-18m32 29q-4-5-4-11a21 21 0 0 0-14-18"/>
+        <path d="m96 61 18 5 18-5m-29 10 11 4 11-4"/>
+        <path d="m114 37 2 8 7 2-7 2-2 8-2-8-7-2 7-2zM114 3l2 9 5 2-5 2-2 6-2-6-5-2 5-2z" fill="currentColor" stroke="none" class="sparkle"/>
+        <path d="m60 30 1 5 5 1-5 1-1 5-1-5-5-1 5-1zm108 0 1 5 5 1-5 1-1 5-1-5-5-1 5-1z"/>
+        <circle cx="79" cy="22" r="1.1"/><circle cx="149" cy="22" r="1.1"/><circle cx="43" cy="44" r=".8"/><circle cx="185" cy="44" r=".8"/>
+      </g>
+    </svg>
+    <h1><span>Between</span> Islands</h1>
+    <p class="subtitle">Leave a little light for someone.</p>
+    <div class="launch">
+      <button id="start-normal" disabled>Loading your island…</button>
+      <span id="resume-note" hidden></span>
+    </div>
+    <small id="challenge-error" role="alert" hidden>This save could not be opened. Your other clock is still available.</small>
+  </div>
+  <div class="start-meta">
+    <label class="clock-option">
+      <input id="short-clock" type="checkbox">
+      <svg class="icon" aria-hidden="true"><use href="#i-time"/></svg>
+      Short demo
+    </label>
+    <span id="clock-note">48 hours per lantern</span>
+    <span>Local A/B simulation</span>
   </div>
 </section>
+<details id="preferences" class="sheet">
+  <summary title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></summary>
+  <div class="paper">
+    <h2>Settings</h2>
+    <button class="close-sheet" aria-label="Close settings"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div class="pref-row">
+      <button id="mute" aria-pressed="false" aria-label="Mute sound" title="Mute or unmute"></button>
+      <label for="volume">Volume</label>
+      <input id="volume" type="range" min="0" max="1" step=".01" value=".55">
+    </div>
+    <div class="pref-row">
+      <label for="quality">Graphics</label>
+      <select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option></select>
+    </div>
+    <small>Each clock has its own save on this device.</small>
+    <details class="credits">
+      <summary>Type credits</summary>
+      <p>Cormorant Garamond and Manrope are licensed under the SIL Open Font License 1.1.</p>
+      <a id="license-title" target="_blank" rel="noopener">Cormorant license</a>
+      <a id="license-body" target="_blank" rel="noopener">Manrope license</a>
+    </details>
+  </div>
+</details>
+<header>
+  <div class="island-state">
+    <span id="identity" aria-hidden="true"></span>
+    <div><h2 id="island-name"></h2><span id="where"></span></div>
+  </div>
+  <div class="resources" aria-label="Glows">
+    <svg class="icon" aria-hidden="true"><use href="#i-glow"/></svg>
+    <span id="balance">0</span><span class="resource-name">glows</span>
+  </div>
+</header>
+<footer><div id="msg" role="status"></div></footer>
 <section id="challenge" hidden>
-  <button id="trail-toggle">Island trail</button>
-  <div id="trail-map" hidden><button id="map-view" hidden>The View</button><p>Choose an open island to walk there.<br>Light each island together to open the next bridge.</p></div>
+  <button id="trail-toggle" title="Island trail">Island trail</button>
+  <div id="trail-map" hidden>
+    <h2>Island Trail</h2>
+    <button id="map-view" hidden>The View</button>
+    <p>Choose an open island to walk there.</p>
+  </div>
   <div id="trail-location" hidden></div>
+
   <div id="stage-panel">
-    <div><span id="stage-name"></span><span id="live-count" aria-live="polite"></span></div>
-    <div id="segments" aria-hidden="true"></div>
-    <div class="returns"><span id="tend-A"></span><span id="refill"></span><span id="tend-B"></span></div>
+    <button id="duet" aria-label="Lantern progress. Open journal" title="Lantern progress · open journal">
+      <span class="resident-progress" id="side-a"></span>
+      <span class="strands"><span class="strand" id="line-a"></span><span class="strand" id="line-b"></span></span>
+      <span class="resident-progress" id="side-b"></span>
+    </button>
     <p id="expiry" hidden></p>
     <p id="outage" role="status" hidden></p>
   </div>
   <div id="stage-actions">
-    <div id="instruction" aria-live="polite" aria-atomic="true">
-      <strong id="hint"></strong><span id="why"></span>
-    </div>
+    <div id="instruction" aria-live="polite" aria-atomic="true"><strong id="hint"></strong><span id="why"></span></div>
     <div id="circles" aria-label="Lantern circles"></div>
-    <div><button id="gather">Gather all</button><button id="cross"></button><button id="swap"></button></div>
+    <div class="travel"><button id="gather">Gather all</button><button id="cross"></button><button id="swap"></button></div>
   </div>
-  <details id="stage-menu">
-    <summary>Journal</summary>
-    <p>Gather all walks the whole route. Tap a single spark to collect just that one. Follow the gold button. The bridge opens automatically when both goals are met.</p>
-    <p><b>Place · 3 glows</b><br>Visit your friend. Tap Place once to walk to the spot and leave a lantern. Fill every circle in any order. A and B each need 2 lights on Doorstep, 3 on Seabreeze Atoll and 4 on Ember Caldera.</p>
-    <p><b>Tend · 1 glow</b><br>Switch to the recipient. At home, tap Tend for each light you received. Each turns gold and its timer restarts. Trade roles and repeat.</p>
-    <p>Both homes must be fully lit at the same time. Each resident must tend every received lantern. A dim light still counts until it turns to ash after <span id="light-life"></span>. When a light goes out, its sender can visit again to replace it. Tend the replacement again. Shared growth stays.</p>
-    <p>Walk with WASD, drag to look, press E nearby or use the buttons to walk and act.</p>
-    <p id="stage-growth"></p><small id="frame-rate"></small><p id="lamp-times"></p>
-    <button id="stage-motion">Ambient motion</button> <button id="stage-bloom">Soft glow</button>
-    <button id="advance">Advance time · 35s</button> <button id="retry">Retry this island</button>
-    <button onclick="location.reload()">Title screen</button>
+  <div id="social" role="group" aria-label="Quiet moments">
+    <button id="rest">Rest</button>
+    <button id="wave">Wave</button>
+    <button id="chime" hidden>Chime</button>
+    <button id="interact" hidden>Greet</button>
+    <button id="frame-view" aria-label="Gate view" title="Gate view" hidden></button>
+  </div>
+  <details id="stage-menu" class="sheet">
+    <summary title="Journal" aria-label="Journal"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></summary>
+    <div class="paper">
+      <h2>Journal</h2>
+      <button class="close-sheet" aria-label="Close journal"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div id="location"></div>
+      <small>Local A/B simulation · <span id="mode-label">48-hour light</span></small>
+      <section id="objective">
+        <h3 id="chapter">A little light to carry</h3>
+        <p id="goal"></p><button id="find-glow" hidden>Gather</button>
+        <span id="refill"></span><small id="glow-status" hidden></small>
+      </section>
+      <div class="ledger">
+        <h3 id="stage-name"></h3>
+        <span id="live-count"></span>
+        <span id="segments" hidden></span>
+        <span id="tend-A"></span><span id="tend-B"></span>
+        <p id="lamp-times"></p>
+        <p id="stage-growth"></p><span id="growth" hidden></span>
+      </div>
+      <details class="notes"><summary>How to play</summary>
+        <p><b>Gather</b> glows at home. <b>Gather all</b> walks the whole path. Move to stop.</p>
+        <p><b>Place</b> a light in every circle at your friend’s home for 3 glows each. Switch residents and <b>tend</b> each lantern at home for 1 glow each. Repeat in the other direction.</p>
+        <p>On the two strands, hollow lanterns are empty spots. A small flame needs a reply. A golden lantern has been tended.</p>
+        <p>Keep both homes fully lit. A lantern turns to ash after <span id="light-life"></span>. Replace it and tend it again. Shared growth stays.</p>
+        <p>Walk with WASD, hold Shift to run or click the ground. Drag to look around and press E nearby.</p>
+      </details>
+      <small id="frame-rate"></small>
+      <div class="journal-options">
+        <button id="stage-motion">Ambient motion</button><button id="stage-bloom">Soft glow</button>
+        <button id="advance">Advance time · 35s</button><button id="retry">Retry this island</button>
+        <button onclick="location.reload()">Title screen</button>
+      </div>
+    </div>
   </details>
   <div id="stage-clear" hidden role="status"></div>
   <div id="completed" hidden><div>
-    <h2>All three islands lit</h2><div id="history"></div><p id="total-growth"></p>
+    <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+    <h2>All three islands lit</h2>
+    <p class="ending-line">All the light we left for each other is still here.</p>
+    <div id="history"></div><p id="total-growth"></p>
     <button id="view-grove">Walk to the Quiet Gate</button>
-    <button id="revisit">The View</button>
-    <button id="end-swap"></button>
-    <button id="replay">Play again</button>
-    <button onclick="location.reload()">Title screen</button>
+    <div class="revisit">
+      <button id="revisit">The View</button>
+      <button id="end-swap"></button>
+      <button id="replay">Play again</button>
+      <button onclick="location.reload()">Title screen</button>
+    </div>
   </div></div>
   <button id="enter-view" hidden>Enter the view</button>
   <div id="view-controls" hidden>
     <button id="skip-view">Skip</button>
-    <button id="frame-view">Gate view</button>
     <button id="back-view">Return to island</button>
   </div>
-  <div id="view-fade" hidden></div>
   <button id="recap" hidden>View our journey</button>
   <p id="save-error" hidden>Could not save this visit. Keep this tab open.</p>
-</section></body></html>
+</section>
+</body>
+</html>

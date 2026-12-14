@@ -1,0 +1,21 @@
+Between Islands · local build · 14 December 2026
+
+Three.js r182 and its addons — MIT, see three-MIT.txt.
+Includes material, noise, animation, sky, scattering and environment utilities.
+https://github.com/mrdoob/three.js/tree/r182
+https://github.com/mrdoob/three.js/blob/r182/examples/jsm/shaders/GodRaysShader.js
+
+Cormorant Garamond and Manrope — SIL Open Font License 1.1, attached.
+https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+https://github.com/google/fonts/tree/main/ofl/manrope
+
+Poly Haven textures and HDRI — CC0
+https://polyhaven.com/license
+https://polyhaven.com/a/forest_floor
+https://polyhaven.com/a/mossy_rock
+https://polyhaven.com/a/kloppenheim_06_puresky
+
+The island, prop, resident and NPC models are project assets derived from
+existing Tripo files. Upstream terms still apply. They are not covered by
+the third-party open-source or public-domain grants listed above.
+All environmental and musical audio is synthesized locally.
