@@ -6,8 +6,8 @@
   <title>Between Islands</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='16' width='32' height='32' fill='%23283d46'/%3E%3Cpath d='M6 25V15a10 10 0 0 1 20 0v10M4 25h24' stroke='%23ffe3a5' fill='none' stroke-width='1.7'/%3E%3Cpath d='M16 10l1 5 4 1-4 1-1 6-1-6-4-1 4-1z' fill='%23fff1ce'/%3E%3C/svg%3E">
   <meta name="description" content="Leave a little light for someone far away.">
-  <script type="module" crossorigin src="./assets/index-B97a2U8L.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-XfmDvUS9.css">
+  <script type="module" crossorigin src="./assets/index-BGtXDXbi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C27Trx31.css">
 </head>
 <body>
 <!-- Original line drawings, shared by the title, world markers and journal. -->
@@ -63,6 +63,10 @@
     <path d="M16 3q1 12 13 13-12 1-13 13Q15 17 3 16 15 15 16 3Z"/>
     <circle cx="16" cy="16" r="2" fill="currentColor" stroke="none"/>
   </symbol>
+  <symbol id="i-presenter" viewBox="0 0 32 32">
+    <rect x="3.5" y="5" width="25" height="17" rx="3"/>
+    <path d="M16 22v4m-5 1h10M13.5 9.6l6.5 4-6.5 4z"/>
+  </symbol>
   <symbol id="i-next" viewBox="0 0 32 32"><path d="M3 16h25m-8-6 8 6-8 6"/></symbol>
   <symbol id="i-close" viewBox="0 0 32 32"><path d="m8 8 16 16m0-16L8 24"/></symbol>
 </defs>
@@ -98,6 +102,36 @@
     <span>Local A/B simulation</span>
   </div>
 </section>
+<button id="presenter-toggle" type="button" aria-haspopup="dialog" aria-controls="presenter-picker" aria-label="Presenter mode" aria-keyshortcuts="P" title="Presenter mode · P" disabled>
+  <svg class="icon" aria-hidden="true"><use href="#i-presenter"/></svg>
+  <span>Presenter mode</span><kbd>P</kbd>
+</button>
+<dialog id="presenter-picker" aria-labelledby="picker-heading" aria-describedby="picker-help">
+  <div class="picker-inner">
+    <button type="button" id="picker-close" aria-label="Close island selection"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <p class="picker-kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Presenter mode</p>
+    <h2 id="picker-heading">Choose an island</h2>
+    <p id="picker-help">Each preview starts fresh. Your saved journeys stay untouched.</p>
+    <div class="picker-islands">
+      <button type="button" data-island="0" aria-keyshortcuts="1">
+        <img src="./assets/0-eOXKQkUs.jpg" width="480" height="360" alt="">
+        <kbd>1</kbd><span>Doorstep</span>
+      </button>
+      <button type="button" data-island="1" aria-keyshortcuts="2">
+        <img src="./assets/1-BnKDu5KE.jpg" width="480" height="360" alt="">
+        <kbd>2</kbd><span>Seabreeze Atoll</span>
+      </button>
+      <button type="button" data-island="2" aria-keyshortcuts="3">
+        <img src="./assets/2-CoboQAgB.jpg" width="480" height="360" alt="">
+        <kbd>3</kbd><span>Ember Caldera</span>
+      </button>
+    </div>
+    <div class="picker-bottom">
+      <span><kbd>P</kbd> Choose again anytime</span>
+      <button id="presenter-exit" type="button" hidden>Exit to title</button>
+    </div>
+  </div>
+</dialog>
 <details id="preferences" class="sheet">
   <summary title="Settings" aria-label="Settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg></summary>
   <div class="paper">
@@ -131,14 +165,7 @@
     <span id="balance">0</span><span class="resource-name">glows</span>
   </div>
 </header>
-<footer><div id="msg" role="status"></div></footer>
 <section id="challenge" hidden>
-  <button id="water-entry" type="button" hidden aria-label="Swim into the lagoon">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8">
-      <path d="M2 14c4 0 5-8 11-8 4 0 6 3 5 6-1-3-4-3-5-1s2 4 4 4c2 0 3-1 5-1M2 18c3 0 4-2 6-2s3 2 6 2 5-2 8-1"/>
-    </svg>
-    Swim
-  </button>
   <button id="trail-toggle" title="Island trail">Island trail</button>
   <div id="trail-map" hidden>
     <h2>Island Trail</h2>
@@ -166,12 +193,14 @@
       <span id="oxygen-value">100%</span>
     </div>
     <button id="dive" hidden>Dive</button>
-    <button id="find-shore" hidden>Find shore</button>
   </aside>
-  <div id="stage-actions">
-    <div id="instruction" aria-live="polite" aria-atomic="true"><strong id="hint"></strong><span id="why"></span></div>
-    <div id="circles" aria-label="Lantern circles"></div>
-    <div class="travel"><button id="gather">Find a glow</button><button id="cross"></button><button id="swap"></button></div>
+  <div id="action-dock">
+    <div id="msg" role="status"></div>
+    <div id="stage-actions">
+      <div id="instruction" aria-live="polite" aria-atomic="true"><strong id="hint"></strong><span id="why"></span></div>
+      <div id="circles" aria-label="Lantern circles"></div>
+      <div class="travel"><button id="gather">Find a glow</button><button id="cross"></button><button id="swap"></button></div>
+    </div>
   </div>
   <div id="social" role="group" aria-label="Quiet moments">
     <button id="rest">Rest</button>
@@ -190,7 +219,7 @@
       <section id="objective">
         <h3 id="chapter">A little light to carry</h3>
         <p id="goal"></p><button id="find-glow" hidden>Find a glow</button>
-        <span id="refill"></span><small id="glow-status" hidden></small>
+        <span id="find-value"></span><small id="glow-status" hidden></small>
       </section>
       <div class="ledger">
         <h3 id="stage-name"></h3>
@@ -202,9 +231,9 @@
       </div>
       <details class="notes"><summary>How to play</summary>
         <p><b>Explore</b> your own island and press <b>E</b> beside a glow. <b>Find a glow</b> highlights a nearby discovery; you choose the route.</p>
-        <p>Before your first visit, carry <b>8 / 12 / 16 glows</b> in the three stages: enough to place every lantern and tend every reply in one outing. Each glow gives 1; every stage starts with a full batch.</p>
+        <p>Each find gives <b>2 glows</b>. Gather the 4, 6 or 8 little lights on your island to pay for every lantern and reply. Once collected, they stay gone for this stage.</p>
         <p><b>Doorstep:</b> explore the sheltered corners of the garden. Nearby glows reveal themselves.</p>
-        <p><b>Seabreeze Atoll:</b> choose <b>Swim</b> at the south beach or walk into the water. Use <b>WASD / arrows</b> or click to swim in any direction. Press <b>Space</b> or <b>Dive</b> to reach underwater light, then <b>E</b> nearby to collect. Press <b>Space</b> again or <b>Surface</b> to refill your oxygen. <b>Find shore</b> shows a route; <b>Swim ashore</b> follows it. WASD takes over at any time.</p>
+        <p>At <b>Seabreeze Atoll</b>, walk into the water to swim. Swim onto a low bank to get out. Use <b>Space</b> to dive or surface and <b>E</b> to collect light. Surface to refill your air.</p>
         <p><b>Ember Caldera:</b> watch the ground. Orange warnings come before an eruption; wait on cool stone until the lava recedes to uncover light.</p>
         <p>Running out of air returns you to the shore. An eruption hit briefly warms the screen edges and returns you to this island’s starting point. Your collected glows, completed replies and shared growth stay with you.</p>
         <p><b>Place</b> a light in every circle at your friend’s home for 3 glows each. Switch residents and <b>tend</b> each lantern at home for 1 glow each. Repeat in the other direction.</p>
