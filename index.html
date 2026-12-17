@@ -6,8 +6,8 @@
   <title>Between Islands</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='16' width='32' height='32' fill='%23283d46'/%3E%3Cpath d='M6 25V15a10 10 0 0 1 20 0v10M4 25h24' stroke='%23ffe3a5' fill='none' stroke-width='1.7'/%3E%3Cpath d='M16 10l1 5 4 1-4 1-1 6-1-6-4-1 4-1z' fill='%23fff1ce'/%3E%3C/svg%3E">
   <meta name="description" content="Leave a little light for someone far away.">
-  <script type="module" crossorigin src="./assets/index-BGtXDXbi.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C27Trx31.css">
+  <script type="module" crossorigin src="./assets/index-BoXEoGn1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DDMtcgKE.css">
 </head>
 <body>
 <!-- Original line drawings, shared by the title, world markers and journal. -->
@@ -108,9 +108,9 @@
 </button>
 <dialog id="presenter-picker" aria-labelledby="picker-heading" aria-describedby="picker-help">
   <div class="picker-inner">
-    <button type="button" id="picker-close" aria-label="Close island selection"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <button type="button" id="picker-close" aria-label="Close scene selection"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
     <p class="picker-kicker"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg> Presenter mode</p>
-    <h2 id="picker-heading">Choose an island</h2>
+    <h2 id="picker-heading">Choose a scene</h2>
     <p id="picker-help">Each preview starts fresh. Your saved journeys stay untouched.</p>
     <div class="picker-islands">
       <button type="button" data-island="0" aria-keyshortcuts="1">
@@ -124,6 +124,10 @@
       <button type="button" data-island="2" aria-keyshortcuts="3">
         <img src="./assets/2-CoboQAgB.jpg" width="480" height="360" alt="">
         <kbd>3</kbd><span>Ember Caldera</span>
+      </button>
+      <button type="button" data-island="sky" aria-keyshortcuts="4">
+        <img src="./assets/sky-DN08f_mO.jpg" width="480" height="300" alt="">
+        <kbd>4</kbd><span>Sky Together</span>
       </button>
     </div>
     <div class="picker-bottom">
@@ -166,7 +170,7 @@
   </div>
 </header>
 <section id="challenge" hidden>
-  <button id="trail-toggle" title="Island trail">Island trail</button>
+  <button id="trail-toggle" title="Island trail" aria-label="Island trail"></button>
   <div id="trail-map" hidden>
     <h2>Island Trail</h2>
     <button id="map-view" hidden>The View</button>
