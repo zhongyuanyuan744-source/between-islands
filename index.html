@@ -6,8 +6,8 @@
   <title>Between Islands</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect rx='16' width='32' height='32' fill='%23283d46'/%3E%3Cpath d='M6 25V15a10 10 0 0 1 20 0v10M4 25h24' stroke='%23ffe3a5' fill='none' stroke-width='1.7'/%3E%3Cpath d='M16 10l1 5 4 1-4 1-1 6-1-6-4-1 4-1z' fill='%23fff1ce'/%3E%3C/svg%3E">
   <meta name="description" content="Leave a little light for someone far away.">
-  <script type="module" crossorigin src="./assets/index-DrcXS3zf.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B5TwxvdR.css">
+  <script type="module" crossorigin src="./assets/index-DbdIOiE9.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BXN0VwNV.css">
 </head>
 <body>
 <!-- Original line drawings, shared by the title, world markers and journal. -->
@@ -110,7 +110,7 @@
     </div>
     <div class="pref-row">
       <label for="quality">Graphics</label>
-      <select id="quality"><option value="low">Low</option><option value="medium">Medium</option><option value="high" selected>High</option></select>
+      <select id="quality"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
     </div>
     <small>Each clock has its own save on this device.</small>
     <details class="credits">
@@ -150,10 +150,22 @@
     <p id="expiry" hidden></p>
     <p id="outage" role="status" hidden></p>
   </div>
+  <aside id="exploration-panel" aria-label="Island exploration" hidden>
+    <strong id="exploration-title"></strong>
+    <p id="exploration-detail"></p>
+    <small id="exploration-input"></small>
+    <div id="oxygen" hidden>
+      <span id="oxygen-label">Oxygen</span>
+      <progress id="oxygen-meter" max="1" value="1" aria-labelledby="oxygen-label"></progress>
+      <span id="oxygen-value">100%</span>
+    </div>
+    <button id="dive" hidden>Dive</button>
+    <button id="find-shore" hidden>Find shore</button>
+  </aside>
   <div id="stage-actions">
     <div id="instruction" aria-live="polite" aria-atomic="true"><strong id="hint"></strong><span id="why"></span></div>
     <div id="circles" aria-label="Lantern circles"></div>
-    <div class="travel"><button id="gather">Gather all</button><button id="cross"></button><button id="swap"></button></div>
+    <div class="travel"><button id="gather">Find a glow</button><button id="cross"></button><button id="swap"></button></div>
   </div>
   <div id="social" role="group" aria-label="Quiet moments">
     <button id="rest">Rest</button>
@@ -171,7 +183,7 @@
       <small>Local A/B simulation · <span id="mode-label">48-hour light</span></small>
       <section id="objective">
         <h3 id="chapter">A little light to carry</h3>
-        <p id="goal"></p><button id="find-glow" hidden>Gather</button>
+        <p id="goal"></p><button id="find-glow" hidden>Find a glow</button>
         <span id="refill"></span><small id="glow-status" hidden></small>
       </section>
       <div class="ledger">
@@ -183,11 +195,16 @@
         <p id="stage-growth"></p><span id="growth" hidden></span>
       </div>
       <details class="notes"><summary>How to play</summary>
-        <p><b>Gather</b> glows at home. <b>Gather all</b> walks the whole path. Move to stop.</p>
+        <p><b>Explore</b> your own island and press <b>E</b> beside a glow. <b>Find a glow</b> highlights a nearby discovery; you choose the route.</p>
+        <p>Before your first visit, carry <b>8 / 12 / 16 glows</b> in the three stages: enough to place every lantern and tend every reply in one outing. Each glow gives 1; every stage starts with a full batch.</p>
+        <p><b>Doorstep:</b> look behind tree trunks and into sheltered garden corners. Nearby glows reveal themselves.</p>
+        <p><b>Seabreeze Atoll:</b> follow bubbles into the lagoon. Use <b>WASD / arrows</b> or click to swim in any direction. Press <b>Space</b> or <b>Dive</b> to reach underwater light, then <b>E</b> nearby to collect. Press <b>Space</b> again or <b>Surface</b> to refill your oxygen. <b>Find shore</b> shows a route; <b>Swim ashore</b> follows it. WASD takes over at any time.</p>
+        <p><b>Ember Caldera:</b> watch the ground. Orange warnings come before an eruption; wait on cool stone until the lava recedes to uncover light.</p>
+        <p>Running out of air returns you to the shore. An eruption hit briefly warms the screen edges and returns you to this island’s starting point. Your collected glows, completed replies and shared growth stay with you.</p>
         <p><b>Place</b> a light in every circle at your friend’s home for 3 glows each. Switch residents and <b>tend</b> each lantern at home for 1 glow each. Repeat in the other direction.</p>
         <p>On the two strands, hollow lanterns are empty spots. A small flame needs a reply. A golden lantern has been tended.</p>
         <p>Keep both homes fully lit. A lantern goes out after <span id="light-life"></span>. Relight it for free. Completed replies and shared growth stay saved.</p>
-        <p>Walk with WASD, hold Shift to run or click the ground. Drag to look around and press E nearby.</p>
+        <p>On land, walk with WASD or arrows, hold Shift to run or click the ground. Drag to look around and press E nearby.</p>
       </details>
       <small id="frame-rate"></small>
       <div class="journal-options">
